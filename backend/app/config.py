@@ -1,16 +1,12 @@
-# Load environment settings
+# Application configuration
 
-import os
-from dotenv import load_dotenv
+APP_ENV = "production"
+HOST = "0.0.0.0"
+PORT = 8000
+FRONTEND_URL = "https://frontend-659x.vercel.app"
 
-load_dotenv()
-
-APP_ENV = os.getenv("APP_ENV", "development")
-HOST = os.getenv("HOST", "0.0.0.0")
-PORT = int(os.getenv("PORT", "8000"))
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
-
-# Parse CORS origins
+# Allowed CORS origins
 ALLOWED_ORIGINS = [
-    origin.strip() for origin in FRONTEND_URL.split(",") if origin.strip()
+    FRONTEND_URL,
+    "http://localhost:3000",
 ]

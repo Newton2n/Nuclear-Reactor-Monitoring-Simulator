@@ -35,7 +35,6 @@ It demonstrates three core Object-Oriented Programming (OOP) concepts through a 
 - **FastAPI** — API framework
 - **Uvicorn** — ASGI server
 - **Pydantic** — Response data models
-- **python-dotenv** — Loads local `.env` settings
 
 ### Frontend
 - **Next.js (App Router)** — React framework
@@ -64,8 +63,6 @@ class-object-access-modifier/
 │   │   ├── __init__.py
 │   │   ├── config.py
 │   │   └── main.py
-│   ├── .env
-│   ├── .env.example
 │   ├── .gitignore
 │   ├── requirements.txt
 │   └── run.py
@@ -86,8 +83,6 @@ class-object-access-modifier/
 │   │   │   └── api.ts
 │   │   └── types/
 │   │       └── reactor.ts
-│   ├── .env
-│   ├── .env.example
 │   ├── next.config.ts
 │   ├── package.json
 │   └── tsconfig.json
@@ -217,24 +212,24 @@ def activate_cooling(self) -> dict:
 
 ---
 
-## 8. Environment Configuration
+## 8. Configuration Variables
 
-Local and production settings are kept in environment files instead of being hardcoded in source code.
+Service URLs are configured directly in code instead of `.env` files:
 
-### Backend (`backend/.env` and `backend/.env.example`)
+### Backend (`backend/app/config.py`)
 
-| Variable | Description | Example Value |
+| Variable | Description | Configured Value |
 | --- | --- | --- |
-| `APP_ENV` | Application environment (`development` or `production`) | `development` |
-| `HOST` | Host address Uvicorn binds to | `0.0.0.0` |
-| `PORT` | Port number for the FastAPI server | `8000` |
-| `FRONTEND_URL` | Allowed frontend origin(s) for CORS | `http://localhost:3000` |
+| `APP_ENV` | Application environment | `"production"` |
+| `HOST` | Host address Uvicorn binds to | `"0.0.0.0"` |
+| `PORT` | Port number for FastAPI | `8000` |
+| `FRONTEND_URL` | Deployed frontend origin for CORS | `"https://frontend-659x.vercel.app"` |
 
-### Frontend (`frontend/.env` and `frontend/.env.example`)
+### Frontend (`frontend/src/services/api.ts`)
 
-| Variable | Description | Example Value |
+| Variable | Description | Configured Value |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | Base URL of the FastAPI backend | `http://127.0.0.1:8000` |
+| `BACKEND_API_URL` | Deployed FastAPI backend URL | `'https://backend-eyyj.vercel.app'` |
 
 ---
 
